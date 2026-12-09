@@ -67,7 +67,7 @@ def test_add_retract_readd_keeps_identical_plan_but_uses_fresh_submission_identi
             self.rows[-1].update(active=False, version=2)
 
     repository = Repository()
-    client = SimpleNamespace(repository=lambda _: repository)
+    client = SimpleNamespace(open_graph=lambda _: repository)
     desired_path, current_path = tmp_path / "desired.jsonl", tmp_path / "current.jsonl"
     operations_path, manifest_path = tmp_path / "operations.jsonl", tmp_path / "plan.json"
     desired_path.write_bytes(canonical_jsonl([

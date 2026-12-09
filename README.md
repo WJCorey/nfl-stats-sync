@@ -29,7 +29,7 @@ Install these tools before getting started:
 
 - [Git](https://git-scm.com/downloads)
 - [GitHub CLI](https://cli.github.com/) if you want to create the project from your terminal
-- Python 3.10–3.14
+- Python 3.11–3.14
 - [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for Python and dependency management
 - [`jq`](https://jqlang.org/download/) for reviewing saved plans
 - the [`wh` CLI](https://docs.warmhub.ai/get-started/) for creating and accessing WarmHub repositories

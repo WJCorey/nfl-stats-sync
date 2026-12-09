@@ -38,7 +38,7 @@ class SubmissionError(KernelError):
         self.warnings = warnings
 
 
-class _Repository(Protocol):
+class _Graph(Protocol):
     def validate(
         self,
         operations: Sequence[Mapping[str, object]],
@@ -59,7 +59,7 @@ class _Repository(Protocol):
 
 
 class _Client(Protocol):
-    def repository(self, target: str) -> _Repository: ...
+    def open_graph(self, target: str) -> _Graph: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,7 +127,7 @@ def validate_plan(
             "standalone server validation unavailable for this plan size; synchronize performs authoritative validate-then-apply per batch"
         )
     try:
-        response = client.repository(target).validate(
+        response = client.open_graph(target).validate(
             operations,
             message=f"Mushroom plan {plan_sha256[:12]}",
             include_would_be_body=False,
@@ -228,14 +228,14 @@ def apply_plan(
         results_sha256 = _write_results(results_path, rows)
         return PlanApplication(plan_sha256, 0, results_sha256)
 
-    repository = client.repository(target)
+    graph = client.open_graph(target)
     batches = iter_operation_batches(operations)
     start = 0
     for batch_index, batch in enumerate(batches):
         stop = start + len(batch)
         message = f"Mushroom plan {plan_sha256[:12]} batch {batch_index + 1}/{len(batches)}"
         try:
-            validated = repository.validate(
+            validated = graph.validate(
                 batch, message=message, include_would_be_body=False
             )
         except Exception as error:  # noqa: BLE001 - no request to apply this batch occurred.
@@ -254,7 +254,7 @@ def apply_plan(
             ) from None
         _mark_unknown(rows[start:stop], RuntimeError("submission pending"))
         try:
-            response = repository.apply(
+            response = graph.apply(
                 message,
                 batch,
                 chunk_size=len(batch),
