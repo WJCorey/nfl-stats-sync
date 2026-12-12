@@ -1,56 +1,52 @@
 {
   "ff-playerids": {
-    "acceptedAt": "2026-12-04T19:25:47Z",
-    "byteLength": 5923673,
+    "acceptedAt": "2026-12-12T03:41:15Z",
+    "byteLength": 5927416,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/ff-playerids-c65298cb32e85c77.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/ff-playerids-131f46cee363b58d.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/dynastyprocess/data/raw/master/files/db_playerids.csv",
-    "recordCount": 12546,
-    "semanticSha256": "c65298cb32e85c77c6dfe2c0b64a06db36e8c40b1944ca63c6660d8c1fca7efa"
+    "recordCount": 12550,
+    "semanticSha256": "131f46cee363b58d01bb288f75ef6aedd7b6231aa1a738031f1fb9be4a14758e"
   },
   "player-stats/2026": {
-    "acceptedAt": "2026-12-11T03:47:53Z",
-    "byteLength": 37023573,
+    "acceptedAt": "2026-12-12T03:41:12Z",
+    "byteLength": 37211705,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/player-stats-2026-10f6461fb22143e7.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/player-stats-2026-3232f657f141ae59.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.parquet",
-    "recordCount": 13373,
-    "semanticSha256": "10f6461fb22143e7eae25abeb725dceb19467461073860fd63156a2133d64077",
-    "sourcePublishedAt": "2026-12-10T10:02:14Z"
+    "recordCount": 13441,
+    "semanticSha256": "3232f657f141ae59b763f749a9ab0a17b259be29a4fb199189abee3f26754cbb"
   },
   "players": {
-    "acceptedAt": "2026-12-11T03:47:55Z",
-    "byteLength": 18068684,
+    "acceptedAt": "2026-12-12T03:41:14Z",
+    "byteLength": 18070434,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/players-3f21d74d5548973a.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/players-dbd046cdc52ed665.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/players/players.parquet",
-    "recordCount": 26512,
-    "semanticSha256": "3f21d74d5548973a30284e1fc382c47573354606b79f9ebb46976ed1cd42ce42",
-    "sourcePublishedAt": "2026-12-10T15:14:11Z"
+    "recordCount": 26513,
+    "semanticSha256": "dbd046cdc52ed6658b791a2f780447b75153efe17224bf9d04764a09b6022b21"
   },
   "schedules/2026": {
-    "acceptedAt": "2026-12-11T03:47:54Z",
-    "byteLength": 201800,
+    "acceptedAt": "2026-12-12T03:41:12Z",
+    "byteLength": 202182,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/schedules-2026-cc24f41e022213f5.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/schedules-2026-af00381867a0c7af.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
     "recordCount": 272,
-    "semanticSha256": "cc24f41e022213f5a7314204061fcad2e49d1ab4572b4f18c019b8b5609ca37b",
-    "sourcePublishedAt": "2026-12-11T03:46:07Z"
+    "semanticSha256": "af00381867a0c7af196de75a4594a954fd74b6ec509b4e647b3bf3eb3b361f2d"
   },
   "team-stats/2026": {
-    "acceptedAt": "2026-12-11T03:47:53Z",
-    "byteLength": 1031816,
+    "acceptedAt": "2026-12-12T03:41:12Z",
+    "byteLength": 1037152,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/team-stats-2026-7afe52e18dfbd663.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/team-stats-2026-fd599a8ae116cbf5.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.parquet",
-    "recordCount": 386,
-    "semanticSha256": "7afe52e18dfbd66352de565cdb9caa4bfb153abc0ab6b9bbcf00a2bf3419a23e",
-    "sourcePublishedAt": "2026-12-10T10:02:16Z"
+    "recordCount": 388,
+    "semanticSha256": "fd599a8ae116cbf5d0963748473e627f69f5048cac5ef66e20e79164e5d85eea"
   }
 }
