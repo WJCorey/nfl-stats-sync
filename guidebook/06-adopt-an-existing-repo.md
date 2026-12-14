@@ -37,7 +37,7 @@ Do not treat a zero-residual preserve plan as proof that unrelated stale records
 
 ## Upgrade a copied Mushroom project manually
 
-This project pins `warmhub==0.27.4` and canonical `{name, shapes, data}` records. Upgrade the small number of template copies individually; there is no automatic updater or old-export translator.
+This project pins `warmhub==0.45.0` and canonical `{name, shapes, data}` records. Upgrade the small number of template copies individually; there is no automatic updater or old-export translator.
 
 1. Stop all writers and jobs sharing the target or `MUSHROOM_HOME`. Record the reviewed upstream commit and diff the copy's shared code against it. Preserve project transforms, asset prefixes, job configuration, acquisition behavior, and per-target artifact locations.
 2. Preserve the existing artifact store and unresolved results. Resolve uncertain writes using fresh target reads; never replay old operation bytes. Regenerate old desired/current files and plans in native grammar.

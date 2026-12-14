@@ -42,7 +42,7 @@ def test_capture_reads_once_and_uses_pinned_certificate_closure_not_current_shap
         return SimpleNamespace(missing=[], items=[SimpleNamespace(canonical_wref="wh:example/repo/stations/41004"), SimpleNamespace(canonical_wref="wh:other/repo/stations/100")])
 
     things = SimpleNamespace(head_iter=head_iter, get_many=get_many, head_versions=head_versions)
-    client = SimpleNamespace(repository=lambda target: SimpleNamespace(things=things))
+    client = SimpleNamespace(open_graph=lambda target: SimpleNamespace(things=things))
     count, payload = capture_current_state(client, target="example/repo", pattern="managed/**")
     assert count == 1
     assert len(calls) == 1
@@ -81,7 +81,7 @@ def test_canonical_current_state_rejects_invalid_or_duplicate_sdk_rows(rows: lis
 def test_capture_fails_closed_without_pinned_complete_certificates(overrides: dict[str, object]) -> None:
     row = _row(**overrides)
     things = SimpleNamespace(head_iter=lambda **_: [SimpleNamespace(kind="thing", as_dict=lambda: deepcopy(row))])
-    client = SimpleNamespace(repository=lambda target: SimpleNamespace(things=things))
+    client = SimpleNamespace(open_graph=lambda target: SimpleNamespace(things=things))
     with pytest.raises(CurrentStateError):
         capture_current_state(client, target="example/repo", pattern="managed/**")
 
@@ -95,7 +95,7 @@ def test_capture_preserves_builtin_composition_and_shape_subject() -> None:
         return SimpleNamespace(missing=[], items=[SimpleNamespace(canonical_wref="wh:example/repo/managed/station")])
 
     things = SimpleNamespace(head_iter=lambda **_: [SimpleNamespace(kind="thing", as_dict=lambda: deepcopy(row))], get_many=lambda refs, **_options: SimpleNamespace(missing=[], items=[SimpleNamespace(kind="shape", data={"fields": fields[ref if ref in fields else ref.removeprefix("hub/shapes/")]}) for ref in refs]), head_versions=head_versions)
-    count, payload = capture_current_state(SimpleNamespace(repository=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
+    count, payload = capture_current_state(SimpleNamespace(open_graph=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
     assert count == 1
     assert parse_jsonl(payload)[0]["shapes"] == ["Relation"]
     assert parse_jsonl(payload)[0]["data"] == {"from": "managed/station@v4", "to": "hub/shapes/Station@v2", "about": "managed/station@v4"}
@@ -106,7 +106,7 @@ def test_capture_rejects_incomplete_reads(broken_read: str) -> None:
     row = _row(data={"station": "durable@v1"})
     things = SimpleNamespace(head_iter=lambda **_: [SimpleNamespace(kind="thing", as_dict=lambda: deepcopy(row))], get_many=lambda _, **_options: SimpleNamespace(missing=["Person@v2"] if broken_read == "schema" else [], items=[] if broken_read == "schema" else [SimpleNamespace(kind="shape", data={"fields": {"station": "wref"}})]), head_versions=lambda _: SimpleNamespace(missing=["durable@v1"], items=[]))
     with pytest.raises(CurrentStateError, match="cannot"):
-        capture_current_state(SimpleNamespace(repository=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
+        capture_current_state(SimpleNamespace(open_graph=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
 
 
 @pytest.mark.parametrize("arc_certificate", ["Arc@v1", "hub/shapes/Arc@v1"])
@@ -394,7 +394,7 @@ def test_legacy_assertion_sdk_capture_adopts_once_with_exact_historical_subject(
         body = json.loads(request.content)
         body = body["0"] if "0" in body else body
         if method == "thing.head":
-            assert body == {"orgName": "example", "repoName": "repo", "dataMode": "full", "includeValidatedShapes": True,
+            assert body == {"orgName": "example", "graphName": "repo", "dataMode": "full", "includeValidatedShapes": True,
                             "excludeInfraShapes": True, "includeRetracted": True, "limit": 500}
             payload = {"items": [row], "nextCursor": None}
         else:
@@ -454,6 +454,6 @@ def test_capture_compares_indexed_and_native_subjects_after_identity_resolution(
         get_many=lambda *args, **kwargs: SimpleNamespace(missing=[], items=[SimpleNamespace(kind="shape", data={"fields": {}})]),
         head_versions=head_versions,
     )
-    _, payload = capture_current_state(SimpleNamespace(repository=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
+    _, payload = capture_current_state(SimpleNamespace(open_graph=lambda _: SimpleNamespace(things=things)), target="example/repo", pattern="managed/**")
     assert requests == [["durable@v1", "managed/subject@v1"]]
     assert parse_jsonl(payload)[0]["assertionSubject"] == "managed/subject@v1"

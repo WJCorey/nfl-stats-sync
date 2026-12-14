@@ -148,19 +148,19 @@ def test_validation_summary_accepts_the_official_sdk_result() -> None:
     assert summary.would_apply_count == 1
 
 
-def test_official_sdk_decodes_operation_event_receipt_v2() -> None:
+def test_official_sdk_decodes_operation_event_receipt_v3() -> None:
     receipt = decode_operation_event_receipt(
         {
             "event": None,
-            "eventRequestId": "receipt-v2-test",
+            "eventRequestId": "receipt-v3-test",
             "operations": [],
             "outcome": "no_event",
             "requestDigest": f"sha256:{'0' * 64}",
-            "schemaVersion": "operation-event-receipt/v2",
+            "schemaVersion": "operation-event-receipt/v3",
         }
     )
 
-    assert receipt.schema_version == "operation-event-receipt/v2"
+    assert receipt.schema_version == "operation-event-receipt/v3"
 
 
 def test_large_operation_batches_preserve_order() -> None:
@@ -277,7 +277,7 @@ def test_checked_plan_refuses_invalid_v2_operation(tmp_path: Path, change: dict)
                       plan_manifest_path=manifest_path)
 
 
-def test_v2_noop_receipt_retains_the_submitted_revise_verb() -> None:
+def test_noop_receipt_retains_the_submitted_revise_verb() -> None:
     operation = {
         "operation": "revise", "name": "managed/alice", "expectedVersion": 1,
         "shapes": ["Person"], "data": {"label": "Alice"},
@@ -287,7 +287,7 @@ def test_v2_noop_receipt_retains_the_submitted_revise_verb() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("diagnostics.capabilities"):
             payload = {"minSupportedClients": {"warmhub-sdk-py": "0.24.0"},
-                       "writeContractVersion": 3}
+                       "writeContractVersion": 5}
         else:
             assert request.url.path.endswith("stream.append")
             payload = {
@@ -295,7 +295,7 @@ def test_v2_noop_receipt_retains_the_submitted_revise_verb() -> None:
                 "eventRequestId": operation_event_stream_request_id(submission_id, 0),
                 "submissionId": submission_id,
                 "requestDigest": "sha256:" + "a" * 64,
-                "schemaVersion": "operation-event-receipt/v2",
+                "schemaVersion": "operation-event-receipt/v3",
                 "operations": [{
                     "opIndex": 0, "operation": "revise", "name": "managed/alice",
                     "status": "noop", "version": 1, "dataHash": "sha256:" + "b" * 64,
@@ -306,7 +306,7 @@ def test_v2_noop_receipt_retains_the_submitted_revise_verb() -> None:
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http_client:
         with WarmHubClient(api_url="http://warmhub.test", access_token="synthetic-test-token", http_client=http_client) as client:
-            result = client.repository("organization/repository").apply(
+            result = client.open_graph("organization/repository").apply(
                 "unchanged revise", (operation,), submission_id=submission_id, retry=False,
             )
     rows = [{"status": "unknown"}]
@@ -342,7 +342,7 @@ def test_fresh_state_manifest_changes_submission_id_for_identical_plan(tmp_path:
             ),))
 
     class Client:
-        def repository(self, target):
+        def open_graph(self, target):
             return Repository()
 
     def apply():
@@ -376,6 +376,13 @@ def _warning_transport(*, preview_warnings=None, receipt_warnings=None, effect=F
 
     def handler(request: httpx.Request) -> httpx.Response:
         calls.append(request.url.path)
+        if not request.url.path.endswith("diagnostics.capabilities"):
+            body = json.loads(request.content)
+            body = body.get("0", body)
+            body = body.get("json", body)
+            assert body["orgName"] == "ericliu0000"
+            assert body["graphName"] == "mushroom-integration"
+            assert "repoName" not in body
         if request.url.path.endswith("commit.validate"):
             row = {"opIndex": 0, "operation": "add", "name": "managed/alice", "status": "would_apply", "version": 1}
             if preview_warnings is not None:
@@ -389,22 +396,18 @@ def _warning_transport(*, preview_warnings=None, receipt_warnings=None, effect=F
                 "baseline": {"kind": "withheld"}, "caveats": [], "operations": [row],
             }
         elif request.url.path.endswith("diagnostics.capabilities"):
-            payload = {"minSupportedClients": {"warmhub-sdk-py": "0.24.0"}, "writeContractVersion": 3}
+            payload = {"minSupportedClients": {"warmhub-sdk-py": "0.24.0"}, "writeContractVersion": 5}
         else:
             assert request.url.path.endswith("stream.append")
-            body = json.loads(request.content)
-            if "0" in body:
-                body = body["0"]
-            body = body.get("json", body)
             row = {"opIndex": 0, "operation": "add", "name": "managed/alice", "status": "applied", "version": 1, "dataHash": "sha256:" + "b" * 64}
             if receipt_warnings is not None:
                 row["warnings"] = receipt_warnings
             payload = {
                 "event": {"committedAt": "2026-10-14T00:00:00Z", "eventDigest": "sha256:" + "c" * 64,
-                          "operationCount": 1, "repo": {"orgName": "ericliu0000", "repoName": "mushroom-integration"}, "repoSeq": "1"},
+                          "operationCount": 1, "graph": {"orgName": "ericliu0000", "graphName": "mushroom-integration"}, "graphSeq": "1"},
                 "outcome": "event", "eventRequestId": operation_event_stream_request_id(body["submissionId"], body["chunkOrdinal"]),
                 "submissionId": body["submissionId"], "requestDigest": "sha256:" + "a" * 64,
-                "schemaVersion": "operation-event-receipt/v2", "operations": [row],
+                "schemaVersion": "operation-event-receipt/v3", "operations": [row],
             }
         envelope = {"result": {"data": payload}}
         return httpx.Response(200, json=[envelope] if request.url.params.get("batch") == "1" else envelope)

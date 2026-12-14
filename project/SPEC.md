@@ -1,6 +1,6 @@
 # Native v2 migration (2026-10-27)
 
-This checkout pins Python SDK `warmhub==0.27.4` and ports the native Mushroom
+This migration originally pinned Python SDK `warmhub==0.27.4` and ported the native Mushroom
 reader, planner, reference handling, and submission migration from
 [`warmautomation/mushroom@32adf18`](https://github.com/warmautomation/mushroom/commit/32adf18f292be43333f435c8b1974f8f98615a80)
 ([upstream PR #13](https://github.com/warmautomation/mushroom/pull/13)). The

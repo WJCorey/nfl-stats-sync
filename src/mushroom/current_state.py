@@ -19,7 +19,7 @@ class CurrentStateError(KernelError):
 
 
 class _Client(Protocol):
-    def repository(self, target: str) -> object: ...
+    def open_graph(self, target: str) -> object: ...
 
 
 def capture_current_state(client: _Client, *, target: str, pattern: str) -> tuple[int, bytes]:
@@ -28,7 +28,7 @@ def capture_current_state(client: _Client, *, target: str, pattern: str) -> tupl
         raise CurrentStateError("SDK HEAD target must be an unpinned organization/repository")
     if not isinstance(pattern, str) or not pattern.strip() or "@" in pattern:
         raise CurrentStateError("managed scope must match unpinned Thing names")
-    things = client.repository(target).things  # type: ignore[attr-defined]
+    things = client.open_graph(target).things  # type: ignore[attr-defined]
     sources = []
     for item in things.head_iter(
         data_mode="full", include_validated_shapes=True,
