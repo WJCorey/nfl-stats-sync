@@ -21,26 +21,26 @@
     "sourcePublishedAt": "2026-12-22T10:02:13Z"
   },
   "players": {
-    "acceptedAt": "2026-12-23T17:32:05Z",
-    "byteLength": 18090860,
+    "acceptedAt": "2026-12-24T17:26:21Z",
+    "byteLength": 18091021,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/players-47490d7e1c2cefea.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/players-7347c15557320fef.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/players/players.parquet",
-    "recordCount": 26513,
-    "semanticSha256": "47490d7e1c2cefea6608e14b43c69e84cd83723237f9eca00e7da09bbf3d112b",
-    "sourcePublishedAt": "2026-12-23T08:05:14Z"
+    "recordCount": 26514,
+    "semanticSha256": "7347c15557320fefb0f8b832688de4aa15922098df103d22ebd8cb9e32788211",
+    "sourcePublishedAt": "2026-12-24T08:05:29Z"
   },
   "schedules/2026": {
-    "acceptedAt": "2026-12-23T17:32:03Z",
-    "byteLength": 210883,
+    "acceptedAt": "2026-12-24T17:26:20Z",
+    "byteLength": 210885,
     "canonicalizationPolicy": "agentgm-nflverse-canonical-jsonl/v1",
-    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/schedules-2026-e3b376a5e820eae7.jsonl",
+    "durableUri": "https://github.com/WJCorey/nfl-stats-sync/releases/download/artifacts/schedules-2026-c0097ab3cb4da2dd.jsonl",
     "mediaType": "application/x-ndjson",
     "originalUrl": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
     "recordCount": 272,
-    "semanticSha256": "e3b376a5e820eae742454a04ef66d38a0aa89325a132a198119e68221e67b6b0",
-    "sourcePublishedAt": "2026-12-23T17:15:54Z"
+    "semanticSha256": "c0097ab3cb4da2dda89dbf3ce712f70d0b456eeaf9879f9c8ecc8b4ade22ad5d",
+    "sourcePublishedAt": "2026-12-24T17:16:01Z"
   },
   "team-stats/2026": {
     "acceptedAt": "2026-12-22T17:41:50Z",
